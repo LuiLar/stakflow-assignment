@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stakflow | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Stakflow home"><span class="brand-mark">S</span> stakflow</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="main-nav">
+      <a class="active" href="#overview">Overview</a>
+      <a href="#positions">My positions</a>
+      <a href="#activity">Activity</a>
+    </nav>
+    <div class="wallet-chip"><span class="status-dot"></span> 0x84…29a1</div>
+  </header>
+
+  <main class="container" id="overview">
+    <section class="page-heading">
+      <div><p class="eyebrow">PORTFOLIO</p><h1>Your staking overview</h1><p class="muted">Track your assets and rewards across networks.</p></div>
+      <button class="primary-button" id="stake-button">+ Stake assets</button>
+    </section>
+
+    <section class="summary-grid" aria-label="Portfolio summary">
+      <article class="summary-card"><p>Total staked</p><strong id="total-staked">$0.00</strong><span class="muted">Across all positions</span></article>
+      <article class="summary-card"><p>Rewards earned</p><strong id="total-rewards">$0.00</strong><span class="positive">Lifetime rewards</span></article>
+      <article class="summary-card"><p>Average APY</p><strong id="average-apy">0.00%</strong><span class="muted">Weighted by position value</span></article>
+    </section>
+
+    <section class="panel" id="positions">
+      <div class="panel-heading"><div><h2>Your positions</h2><p class="muted">Manage your active staking positions.</p></div>
+        <div class="filters"><label class="sr-only" for="network-filter">Filter by network</label><select id="network-filter"><option value="all">All networks</option><option value="Ethereum">Ethereum</option><option value="Solana">Solana</option><option value="Polygon">Polygon</option></select>
+        <label class="sr-only" for="position-search">Search positions</label><input id="position-search" type="search" placeholder="Search asset…"></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Asset</th><th>Network</th><th>Staked value</th><th>APY</th><th>Rewards</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="positions-body"></tbody></table></div>
+      <p id="empty-state" class="empty-state" hidden>No positions match your filters.</p>
+    </section>
+
+    <section class="panel activity-panel" id="activity"><div class="panel-heading"><div><h2>Recent activity</h2><p class="muted">Your latest staking transactions.</p></div></div><div id="activity-list" class="activity-list"></div></section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="src/data.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
